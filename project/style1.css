@@ -1,0 +1,327 @@
+/* =============================
+   GLOBAL STYLES
+============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: rgb(245, 248, 250);
+    color: rgb(34, 34, 34);
+    line-height: 1.6;
+}
+
+/* =============================
+   HEADER & NAVIGATION
+============================= */
+
+header {
+    background: rgb(0, 119, 182);
+    color: rgb(255, 255, 255);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 70px;
+    height: 65px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+    font-weight: bold;
+
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background: rgb(255, 255, 255);
+    color: rgb(0, 119, 182);
+}
+
+/* =============================
+   HERO SECTION
+============================= */
+
+.home-home1 {
+    background: url('./images/maledoctor.jpg') center/cover no-repeat fixed;
+
+    padding: 200px 100px;
+    text-align: center;
+    color: white;
+    position: relative;
+    opacity: 7.4;
+}
+
+.home-home1::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.home-content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: auto;
+}
+
+.home-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.home-btn {
+    background: rgb(0, 180, 216);
+    padding: 12px 25px;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    border-radius: 6px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: rgb(0, 150, 199);
+}
+
+/* =============================
+   ABOUT SECTION
+============================= */
+
+.about {
+    padding: 50px 10%;
+    text-align: center;
+    background-color: rgb(218, 165, 32);
+    color: rgb(255, 255, 255);
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+/* =============================
+   SERVICES GRID
+============================= */
+
+.services {
+    background: rgb(24, 56, 56);
+    padding: 100px 10%;
+    color: rgb(232, 246, 255);
+}
+
+.services h2 {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 10px;
+    padding-bottom: 30px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 7fr));
+    grid-gap: 30px;
+}
+
+.service-card {
+    background: rgb(232, 246, 255);
+    padding: 40px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: rgb(0, 48, 73);
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    background: rgb(208, 210, 255);
+    border-color: hsl(129, 100%, 39%);
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+}
+
+/* =============================
+   CLINIC HOURS
+============================= */
+
+.hours {
+    padding: 10px 10%;
+
+    text-align: center;
+}
+
+.hours-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.hours-list li {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+
+
+/* =============================
+   FOOTER
+============================= */
+
+footer {
+    background: rgb(128, 0, 128);
+    color: rgb(255, 255, 255);
+    padding: 10px;
+    text-align: center;
+
+    padding-bottom: 50px;
+
+}
+
+
+
+
+
+
+
+
+
+/* =============================
+  
+============================= */
+
+/* Appointment Form */
+#Appointment form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: auto;
+}
+
+#Appointment input,
+#Appointment select {
+    padding: 10px;
+    border: 1px solid rgb(204, 204, 204);
+    border-radius: 8px;
+    background-color: cadetblue;
+}
+
+#Appointment button {
+    background-color: rgb(0, 76, 145);
+    color: rgb(255, 255, 255);
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#Appointment button:hover {
+    background-color: rgb(0, 123, 255);
+}
+
+/* Contact Section */
+#Contact {
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.overlay {
+    background: rgba(2, 50, 64, 0.57);
+    padding: 50px;
+    border-radius: 15px;
+}
+
+#Contact strong {
+    color: rgb(0, 0, 255);
+}
+
+
+
+
+
+/* Pharmacy Section */
+.pharmacy_home {
+    padding: 50px 20px;
+    background-color: rgb(0, 128, 107);
+}
+
+.pharmacy_home h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.project-grid {
+    display: grid;
+    /* FIXED: you used flex + grid incorrectly */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* fixed comma error */
+}
+
+.project-card {
+    background-color: rgb(255, 255, 255);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.project-card img {
+    width: 100%;
+}
+
+.para1 {
+    color: rgb(255, 255, 255);
+    text-align: left;
+    padding-top: 20px;
+    padding-left: 20px;
+
+
+
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Book Return - MAU Demo</title>
+    <link rel="stylesheet" href="project.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .container {
+            max-width: 1000px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .book-form {
+            background: rgb(255, 255, 255);
+            padding: 14px;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group input[type=text] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid rgb(204, 204, 204);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .books-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .books-table th,
+        .books-table td {
+            padding: 8px;
+            border: 1px solid rgb(238, 238, 238);
+            text-align: left;
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .stat-card {
+            background: rgb(250, 250, 250);
+            padding: 10px;
+            border-radius: 6px;
+            min-width: 110px;
+            text-align: center;
+        }
+
+        .no-data {
+            text-align: center;
+            color: rgb(120, 120, 120);
+        }
+
+        .btn {
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            background: rgb(0, 123, 255);
+            color: rgb(255, 255, 255);
+        }
+
+        .btn.secondary {
+            background: rgb(108, 117, 125);
+        }
+
+        #user-panel {
+            display: none;
+            position: fixed;
+            right: 20px;
+            top: 90px;
+            width: 340px;
+            background: rgb(255, 255, 255);
+            border: 1px solid rgb(230, 230, 230);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            padding: 12px;
+            border-radius: 8px;
+            z-index: 1200;
+        }
+
+        #user-books-list div {
+            padding: 8px;
+            border-bottom: 1px solid rgb(240, 240, 240);
+        }
+
+        .small {
+            font-size: 0.9em;
+            color: rgb(90, 90, 90);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>MAU Library (Demo)</h1>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="book-issue-section">
+            <div class="section-header">
+                <h2><i class="fas fa-book"></i> Issue / Return (Demo)</h2>
+                <p class="small">Demo only — data stored in your browser (localStorage).</p>
+            </div>
+
+            <form id="mylibraryform" class="book-form" autocomplete="off">
+                <div class="form-group"><label for="userName">User Name *</label><input id="userName" type="text"
+                        required></div>
+                <div class="form-group"><label for="bookName">Book Title *</label><input id="bookName" type="text"
+                        required></div>
+                <div class="form-group"><label for="bookType">Book Type</label><input id="bookType" type="text"
+                        placeholder="e.g. Programming"></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn"><i class="fas fa-plus-circle"></i> Issue Book</button>
+                    <button type="button" id="clear-form" class="btn secondary">Clear</button>
+                    <button type="button" id="demo-data" class="btn secondary">Load Demo</button>
+                    <button type="button" id="clear-all" class="btn secondary">Clear All</button>
+                    <button type="button" id="export-data" class="btn secondary">Export</button>
+                    <button type="button" id="print-table" class="btn secondary">Print</button>
+                </div>
+            </form>
+
+            <div class="stats">
+                <div class="stat-card"><strong>Total</strong>
+                    <div id="total-books">0</div>
+                </div>
+                <div class="stat-card"><strong>Active Users</strong>
+                    <div id="active-users">0</div>
+                </div>
+                <div class="stat-card"><strong>Overdue</strong>
+                    <div id="overdue-books">0</div>
+                </div>
+            </div>
+
+            <div id="user-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong
+                        id="user-panel-title">User Books</strong><button id="user-panel-close" class="btn secondary"
+                        style="padding:4px 8px;">Close</button></div>
+                <div id="user-books-list" style="max-height:360px;overflow:auto;"></div>
+            </div>
+
+            <div class="table-container">
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>User</th>
+                            <th>Book</th>
+                            <th>Type</th>
+                            <th>Due</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr>
+                            <td colspan="7" class="no-data">No books currently issued</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align:center;padding:14px;">MAU Demo • Local only</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const STORAGE_KEY = 'mau_issued_books_v1';
+            const $ = id => document.getElementById(id);
+
+            function loadData() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; } }
+            function saveData(arr) { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+            function escapeHtml(s) { return String(s).replace(/[&<>\"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+            function render() {
+                const data = loadData();
+                const tbody = $('table-body') || $('table-body');
+                tbody.innerHTML = '';
+                if (!data.length) { tbody.innerHTML = '<tr><td colspan="7" class="no-data">No books currently issued</td></tr>'; }
+                else {
+                    data.forEach((item, idx) => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                        <td>${idx + 1}</td>
+                        <td>${item.issuedDate}</td>
+                        <td><button class="user-link" data-user="${encodeURIComponent(item.user)}" style="background:none;border:none;color:inherit;cursor:pointer;text-decoration:underline">${escapeHtml(item.user)}</button></td>
+                        <td>${escapeHtml(item.book)}</td>
+                        <td>${escapeHtml(item.type || '')}</td>
+                        <td>${item.dueDate}</td>
+                        <td><button data-id="${item.id}" class="btn secondary return-btn">Return</button></td>
+                    `;
+                        tbody.appendChild(tr);
+                    });
+                }
+                $('total-books').textContent = data.length;
+                $('active-users').textContent = new Set(data.map(d => d.user)).size;
+                const today = new Date();
+                $('overdue-books').textContent = data.filter(i => new Date(i.dueDate) < today).length;
+            }
+
+            // Form handlers
+            $('mylibraryform').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const user = $('userName').value.trim();
+                const book = $('bookName').value.trim();
+                const type = $('bookType').value.trim();
+                if (!user || !book) { alert('User and Book are required'); return; }
+                const issuedDate = new Date(); const due = new Date(issuedDate); due.setDate(due.getDate() + 14);
+                const item = { id: Date.now() + Math.floor(Math.random() * 1000), user, book, type, issuedDate: issuedDate.toLocaleDateString(), dueDate: due.toLocaleDateString() };
+                const data = loadData(); data.push(item); saveData(data); render(); this.reset();
+            });
+
+            $('clear-form').addEventListener('click', () => $('mylibraryform').reset());
+            $('clear-all').addEventListener('click', () => { if (confirm('Clear all demo data?')) { localStorage.removeItem(STORAGE_KEY); render(); } });
+            $('demo-data').addEventListener('click', () => { const demo = [{ id: Date.now() + 1, user: 'Alice', book: 'Introduction to Algorithms', type: 'Programming', issuedDate: '2026-01-01', dueDate: '2026-01-15' }, { id: Date.now() + 2, user: 'Bob', book: 'Database Systems', type: 'Computer Science', issuedDate: '2026-01-05', dueDate: '2026-01-19' }]; saveData(demo); render(); });
+            $('export-data').addEventListener('click', () => { const data = loadData(); const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'issued-books.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); });
+            $('print-table').addEventListener('click', () => window.print());
+
+            // Delegated table clicks (return, user panel)
+            document.addEventListener('click', function (e) {
+                if (e.target.matches('.return-btn')) {
+                    const id = e.target.dataset.id; const data = loadData(); const i = data.findIndex(x => String(x.id) === String(id)); if (i === -1) return; if (!confirm('Mark this book as returned?')) return; data.splice(i, 1); saveData(data); render();
+                }
+                if (e.target.matches('.user-link')) {
+                    const user = decodeURIComponent(e.target.dataset.user || ''); if (user) showUserPanel(user);
+                }
+            });
+
+            // User panel
+            $('user-panel-close').addEventListener('click', () => $('user-panel').style.display = 'none');
+            function showUserPanel(user) {
+                const panel = $('user-panel'), list = $('user-books-list'); const data = loadData(); const userBooks = data.filter(d => d.user === user); $('user-panel-title').textContent = user + "'s Books"; list.innerHTML = ''; if (!userBooks.length) { list.innerHTML = '<div class="no-data">No books for this user</div>'; } else { userBooks.forEach(b => { const div = document.createElement('div'); div.innerHTML = `<div><strong>${escapeHtml(b.book)}</strong></div><div class="small">Issued: ${b.issuedDate} • Due: ${b.dueDate}</div><div style="margin-top:6px;"><button data-id="${b.id}" class="btn secondary panel-return">Return</button></div>`; list.appendChild(div); }); }
+                // attach handlers for panel-return
+                list.querySelectorAll('.panel-return').forEach(btn => btn.addEventListener('click', function () { const id = this.dataset.id; if (!confirm('Return this book for ' + user + '?')) return; const data = loadData(); const idx = data.findIndex(x => String(x.id) === String(id)); if (idx === -1) return alert('Item not found'); data.splice(idx, 1); saveData(data); render(); showUserPanel(user); }));
+                panel.style.display = 'block';
+            }
+
+            // initial render
+            render();
+        });
+    </script>
+</body>
+
+</html>

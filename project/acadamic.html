@@ -1,0 +1,308 @@
+<<!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Academic Resources - MAU Library</title>
+        <!-- <link rel="stylesheet" href="project.css">  -->
+        <style>
+            /* Reset some default styles */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+
+            /* Body styling */
+            body {
+                background-color: #f4f6f8;
+                color: #333;
+                line-height: 1.6;
+            }
+
+            /* Logo Section */
+            .logo {
+                display: flex;
+                align-items: center;
+                padding: 20px 40px;
+                background-color: #004080;
+                color: #fff;
+                gap: 20px;
+            }
+
+            .logo img {
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                border-radius: 50%;
+            }
+
+            .logo h1 {
+                font-size: 1.8rem;
+                font-weight: bold;
+            }
+
+            /* Navigation Bar */
+            nav {
+                background-color: #0073e6;
+            }
+
+            nav ul {
+                display: flex;
+                list-style: none;
+                justify-content: center;
+                padding: 10px 0;
+            }
+
+            nav ul li {
+                margin: 0 15px;
+            }
+
+            nav ul li a {
+                color: #fff;
+                text-decoration: none;
+                font-weight: 500;
+                padding: 6px 12px;
+                border-radius: 4px;
+                transition: background 0.3s, color 0.3s;
+            }
+
+            nav ul li a:hover {
+                background-color: #005bb5;
+                color: #fff;
+            }
+
+            /* Main Content */
+            main {
+                max-width: 1200px;
+                margin: 30px auto;
+                padding: 0 20px;
+            }
+
+            .acadamic h2 {
+                color: #004080;
+                margin-bottom: 15px;
+                font-size: 2rem;
+                text-align: center;
+            }
+
+            .acadamic p {
+                margin-bottom: 15px;
+                font-size: 1rem;
+            }
+
+            .acadamic h3 {
+                color: #0073e6;
+                margin-top: 25px;
+                margin-bottom: 10px;
+            }
+
+            /* Lists */
+            .acadamic ul {
+                margin-left: 20px;
+                margin-bottom: 15px;
+            }
+
+            .acadamic ul li {
+                margin-bottom: 8px;
+            }
+
+            .acadamic ul li a {
+                color: #004080;
+                text-decoration: underline;
+            }
+
+            .acadamic ul li a:hover {
+                color: #0073e6;
+            }
+
+            /* Buttons */
+            .btn {
+                display: inline-block;
+                padding: 8px 15px;
+                text-decoration: none;
+                border-radius: 5px;
+                margin-top: 10px;
+                font-weight: bold;
+                transition: background 0.3s, color 0.3s;
+            }
+
+            .btn-info {
+                background-color: #0073e6;
+                color: #fff;
+            }
+
+            .btn-info:hover {
+                background-color: #005bb5;
+            }
+
+            .btn-secondary {
+                background-color: #6c757d;
+                color: #fff;
+            }
+
+            .btn-secondary:hover {
+                background-color: #5a6268;
+            }
+
+            .btn-primary {
+                background-color: #28a745;
+                color: #fff;
+                padding: 12px 20px;
+                font-size: 1.1em;
+            }
+
+            .btn-primary:hover {
+                background-color: #218838;
+            }
+
+            /* Portal Access Section */
+            .portal-access {
+                background-color: #e9f7ff;
+                border: 2px solid #0073e6;
+                border-radius: 8px;
+                padding: 20px;
+                margin: 20px 0;
+                text-align: center;
+            }
+
+            .portal-access h3 {
+                color: #004080;
+                margin-bottom: 15px;
+            }
+
+            .portal-access p {
+                margin-bottom: 15px;
+                font-size: 1.1em;
+            }
+
+            /* Responsive */
+            @media screen and (max-width: 768px) {
+                .logo {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                nav ul {
+                    flex-direction: column;
+                }
+
+                nav ul li {
+                    margin: 8px 0;
+                }
+            }
+
+            header {
+                background-image: url(imges/Library.jpg);
+                background-repeat: no-repeat;
+                background-color: gray;
+                color: white;
+                text-align: center;
+                padding: 30px;
+                height: 350px;
+                margin-top: 0px;
+                font-family: sans-serif;
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+
+            <!-- Logo -->
+            <div class="logo">
+                <img src="imges/logo.jpg" alt="MAU Logo">
+                <h1>MEKDELA AMBA UNIVERSITY ONLINE LIBRARY MANAGEMENT</h1>
+            </div>
+
+            <!-- Navigation -->
+            <nav>
+                <ul>
+                    <li><a href="ho.html">Home</a></li>
+                    <li><a href="about.php">About</a></li>
+                    <li><a href="catagory.html">Category</a></li>
+                    <li><a href="book-return.php">Book Return</a></li>
+                    <li><a href="acadamic.html">Academic Resources</a></li>
+                    
+                    <li><a href="login.php">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <section class="acadamic">
+                <h2>Academic Resources Portal</h2>
+                <p>Welcome to the MAU Academic Resources Portal. Access department-specific learning materials,
+                    textbooks, research papers, and academic support services.</p>
+
+                <div class="portal-access">
+                    <h3>Access Full Academic Resources</h3>
+                    <p>To view and access all academic resources, including books, journals, and digital materials,
+                        please log in to your account.</p>
+                    <p><a href="academic.php" class="btn btn-primary">Click Here to Access Academic Portal</a></p>
+                    <p>Don't have an account? <a href="register.php">Register here</a></p>
+                </div>
+
+                <h3>Departmental Resource Hubs</h3>
+                <p>Explore resources by academic department:</p>
+                <ul>
+                    <li><strong>College of Natural and Computational Sciences:</strong>
+                        <ul>
+                            <li>Computer Science: <a href="academic.php?dept=cs">View Resources</a></li>
+                            <li>Biology: <a href="academic.php?dept=biology">View Resources</a></li>
+                            <li>Physics, Chemistry, Mathematics: <a href="academic.php?dept=science">View Resources</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><strong>College of Engineering:</strong>
+                        <ul>
+                            <li>Civil, Electrical, Mechanical, Chemical: <a href="academic.php?dept=engineering">View
+                                    Resources</a></li>
+                        </ul>
+                    </li>
+                    <li><strong>College of Business and Economics:</strong>
+                        <ul>
+                            <li>Management, Marketing, Finance, Accounting: <a href="academic.html?dept=business">View
+                                    Resources</a></li>
+                        </ul>
+                    </li>
+                    <li><strong>College of Humanities and Social Sciences:</strong>
+                        <ul>
+                            <li>Literature, History, Philosophy, Sociology, Law: <a
+                                    href="academic.html?dept=humanities">View Resources</a></li>
+                        </ul>
+                    </li>
+                    <li><strong>College of Health Sciences:</strong>
+                        <ul>
+                            <li>Medicine, Nursing, Public Health: <a href="academic.php">View Resources</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>Academic Support Services</h3>
+                <ul>
+                    <li><strong>Writing Center:</strong> <a href="academic.html?service=writing">Visit Writing Center</a>
+                    </li>
+                    <li><strong>Tutoring Services:</strong> <a href="academic.html?service=tutoring">Find Tutors</a></li>
+                    <li><strong>Career Services:</strong> <a href="academic.html?service=career">Explore Career
+                            Services</a></li>
+                </ul>
+
+                <h3>Quick Access</h3>
+                <p>For immediate access to all academic resources, <a href="academic.php"
+                        style="color: #0073e6; font-weight: bold;">click here</a> to enter the Academic Portal.</p>
+
+                <h3>Admissions Information</h3>
+                <p><a href="acadamic.html" class="btn btn-info">Visit MAU Admissions Portal</a></p>
+                <p><a href="guidelines.php" class="btn btn-secondary">Download Admission Guidelines PDF</a></p>
+    <a href="academic.php">back to home</a>
+            </section>
+        </main>
+    </body>
+
+    </html>

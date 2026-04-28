@@ -1,0 +1,218 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>online library Management</title>
+    <link rel="stylesheet" href="./project.css"> 
+ 
+</head>
+
+<body>
+    <header>
+       <div class="logo">
+        
+        <img src="c:\Users\HP\Pictures\download.jpg" alt="">
+        
+        <h1>MEKDELA AMBA UNIVERSITY ONLINE LIBRARY MANEGMENT SYSTEM </h1>
+
+    </div>
+    
+</header>
+    <nav>
+        <ul>
+            <li><a href="ho.html">home</a></li>
+            <li><a href="about.html">about</a></li>
+            <li><a href="catagory.html"> category</a></li>
+            <li><a href="book-return.php">Book Return</a></li>
+            
+            <li><a href="acadamic.html">acdamic-resources</a></li>
+            <!-- <li><a href="new.html">news $ events</a></li>
+            <li><a href="contact.html">contact us</a></li> -->
+
+</ul>
+</nav>
+<!-- <div class="auth-links">
+        <a href="login.html">Login</a>
+        <a href="logout.html">Logout</a>
+    </div> 
+
+
+    <div class="imgagss">
+        <img src="C:\Users\HP\Pictures\imges" alt="">
+        <img src="imges/download (1).jpg" alt="">
+        <img src="imges/download (2).jpg" alt="">
+        <img src="imges/download (3).jpg" alt="">
+        <img src="imges/download (4).jpg" alt=""></img>
+        <img src="imges/download (5).jpg" alt="">
+        <!-- <img src="imges/images.jpg" alt=""> -->
+<img src="imges/imge 1.jpg" alt="">
+<!-- <img src="imges/images (1).jpg" alt="">
+         
+        <!-- <img src="imges/imge 3.jpg" alt=""> -->
+<!-- <img src="imges/imge 5.jpg" alt="">
+        <img src="imges/imges2.jpg" alt="">
+        <img src="imges/imgre4.jpg" alt="">  --> --> -->
+
+
+</div>
+<footer class="foot">
+    <div class="footer-container">
+        <p> 2026 Mekdela Amba University Online Library Management System</p>
+
+        <!-- 🔹 Contact Section -->
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:library@mekdela.edu">library@mekdela.edu</a></p>
+            <p>Phone: +251-925-684-932</p>
+            <p>Address: Mekdela Amba University, Amhara Region, Ethiopia</p>
+        </div>
+
+        <!-- 🔹 Login/Logout Section -->
+        <div class="footer-auth">
+            <h3>User Access</h3>
+            <ul>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="logout.html">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+
+</body>
+
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="c:\Users\HP\Pictures\download.jpg" alt="">
+
+            <h1>MEKDELA AMBA UNIVERSITY ON LINE LIBRARY MANGMENT </h1>
+
+        </div>
+
+
+        <nav>
+            <ul>
+                <li><a href="ho.html">home</a></li>
+                <li><a href="about.html">about</a></li>
+                <li><a href="catagory.html"> category</a></li>
+                <li><a href="book-return.php">Book Return</a></li>
+                <li><a href="research.html">research resources</a></li>
+                <li><a href="acadamic.html">acdamic-resources</a></li>
+                <!-- <li><a href="new.html">news $ events</a></li>
+            <li><a href="contact.html">contact us</a></li> -->
+                <li><a href="login">login</a></li>
+                <li><a href="logout">Logout</a></li>
+            </ul>
+        </nav>
+
+    </header>
+    <section id="book-return">
+        <h2>Book Issue/Return System (Client-Side Demo)</h2>
+        <div class="demo-notice"><strong>Important Note:</strong> This is a <strong>demonstration only</strong>. All
+            data entered here is stored temporarily in <strong>your web browser's local storage</strong> and will be
+            lost if you clear your browser data. It does <strong>not</strong> connect to a real library database and
+            is not shared with anyone.</div>
+
+
+        <div id="alertuser"></div>
+
+        <form id="mylibraryform">
+            <h3>Issue a New Book (Demo)</h3>
+            <div class="form-group row">
+                <label for="User-Name" class="col-sm-3 col-form-label">User Name<span
+                        class="text-danger">*</span></label>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control" id="User-Name" placeholder="Enter user name" required>
+                    <small class="form-text text-muted">Name of the person borrowing the book.</small>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="Book-Name" class="col-sm-3 col-form-label">Book Name<span
+                        class="text-danger">*</span></label>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control" id="Book-Name" placeholder="Enter exact book title"
+                        required>
+                    <small class="form-text text-muted">Title of the book being issued.</small>
+                </div>
+            </div>
+            <fieldset class="form-group">
+                <div class="row">
+                    <legend class="col-form-label col-sm-3 pt-0">Book Type</legend>
+                    <div class="col-sm-9">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="type" id="Fiction" value="Fiction"
+                                checked>
+                            <label class="form-check-label" for="Fiction">Fiction</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="type" id="Programming"
+                                value="Programming">
+                            <label class="form-check-label" for="Programming">Programming</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="type" id="Science" value="Science">
+                            <label class="form-check-label" for="Science">Science</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="type" id="History" value="History">
+                            <label class="form-check-label" for="History">History</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="type" id="Other" value="Other">
+                            <label class="form-check-label" for="Other">Other</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="form-group row">
+                <div class="col-sm-9 offset-sm-3">
+                    <button type="submit" class="btn btn-primary">Issue Book (Demo)</button>
+                </div>
+            </div>
+        </form>
+
+
+        <div id="table" style="margin-top: 2.5em;">
+            <h3>Currently Issued Books (Demo List - Stored Locally)</h3>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="thead-light">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Date Issued</th>
+                            <th scope="col">Issued To</th>
+                            <th scope="col">Book Name</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Due Date</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+
+                        <tr>
+                            <td colspan="7" class="text-center">No books currently issued in this demo session.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <script src="./project.js"></script>
+</body>
+
+</html>

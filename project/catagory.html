@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="./project.css"> -->
+    <style>
+        table,
+        tr,
+        th,
+        td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 10px;
+        }
+
+        /* th {
+            color: deeppink;
+        } */
+
+        header {
+            background-image: url('imges/Library.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: gold;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        header .logo {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            height: 80px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        header .logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        header .logo h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .logo h1 {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+
+            <img src="c:\Users\HP\Pictures\download.jpg" alt="">
+
+            <h1>MEKDELA AMBA UNIVERSITY ONLINE LIBRARY MANEGMENT SYSTEM </h1>
+
+        </div>
+
+    </header>
+    <nav>
+        <ul>
+            <li><a href="ho.html">home</a></li>
+            <li><a href="about.html">about</a></li>
+            <li><a href="catagory.html"> category</a></li>
+            <li><a href="book-return.php">Book Return</a></li>
+
+            <li><a href="acadamic.html">acdamic-resources</a></li>
+            <!-- <li><a href="new.html">news $ events</a></li>
+            <li><a href="contact.html">contact us</a></li> -->
+
+        </ul>
+    </nav>
+    <main>
+        <div class="catog">
+            <section id="category">
+                <h1 style="color: blue;">Book category</h1>
+                <p>search for available books,articles and other resourse in our liabrary.for a complet search including
+                    electronic databases pleas use the speacfic databases links under
+                    <a href="acadamic.html">acadamic resources</a>
+                </p>
+                <div id="statics category table">
+                    <h3>sample books available</h3>
+                    <table class="table">
+
+                        <tr>
+                            <th>Title</th>
+                            <th>author</th>
+                            <th>category</th>
+                            <th>status</th>
+                        </tr>
+
+                        <tbody>
+                            <tr data-category="fiction">
+                                <td>the Hitchhiker guides to the Galaxy</td>
+                                <td>douglas Adams</td>
+                                <td>fiction</td>
+                                <td>available</td>
+
+
+
+                            </tr>
+                            <tr data-category="Programming">
+                                <td>Clean code: a handbook of agile software craftsmanship</td>
+                                <td>Robert C. Martin</td>
+                                <td>Programming</td>
+                                <td>available</td>
+
+
+
+                            </tr>
+                            <tr data-category="Science">
+                                <td> Fundamentals of physics</td>
+                                <td>David Halliday, Robert Resnick, Jearl Walker</td>
+                                <td>Science</td>
+                                <td>available</td>
+
+
+                            </tr>
+                            <tr data-category="Engineering">
+                                <td>Fundamentals of Engineering Thermodynamics</td>
+                                <td>Michael J. Moran, Howard N. Shapiro</td>
+                                <td>Engineering</td>
+                                <td>available</td>
+
+                            </tr>
+                            <tr data-category="Business">
+                                <td>Principles of Marketing</td>
+                                <td>Philip Kotler, Gary Armstrong</td>
+                                <td>Business</td>
+                                <td>available</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+        </div>
+        <br><br><br>
+
+        <section id="login">
+            <div class="demo-notice">
+                <strong>Demonstration Only:</strong> This login form is for visual purposes. User authentication
+                requires a secure server-side backend system which is <strong>not implemented</strong> in this demo. Do
+                not enter real passwords.
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Username or University Email:</label>
+                    <input type="text" class="form-control" id="loginUsername"
+                        placeholder="Enter your username or email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-success">Login (Demo)</button>
+                <p style="margin-top: 1em;"><a href="profile.php">Reset here</a> </p>
+                <p>Don't have an account? <a href="#register">Register here</a>.</p>
+            </form>
+        </section>
+        </section>
+
+
+
+
+
+
+    </main>
+
+</body>
+
+</html>
